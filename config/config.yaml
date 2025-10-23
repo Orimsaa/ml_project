@@ -1,0 +1,171 @@
+# ML Project Configuration File
+# ไฟล์การตั้งค่าสำหรับโครงงาน Machine Learning
+
+# Project Information
+project:
+  name: "ML Project"
+  version: "1.0.0"
+  description: "โครงงาน Machine Learning พื้นฐาน"
+  author: "Your Name"
+
+# Data Configuration
+data:
+  # Data paths
+  raw_data_path: "data/raw/"
+  processed_data_path: "data/processed/"
+  sample_data_file: "data/sample_data.csv"
+  
+  # Data processing parameters
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  
+  # Data cleaning
+  handle_missing_values: true
+  remove_duplicates: true
+  outlier_detection: false
+
+# Model Configuration
+models:
+  # Available model types
+  available_models:
+    - "random_forest"
+    - "logistic"
+    - "svm"
+    - "gradient_boosting"
+  
+  # Default model
+  default_model: "random_forest"
+  
+  # Model parameters
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    random_state: 42
+  
+  logistic:
+    max_iter: 1000
+    random_state: 42
+    solver: "lbfgs"
+  
+  svm:
+    kernel: "rbf"
+    C: 1.0
+    random_state: 42
+    probability: true
+  
+  gradient_boosting:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 3
+    random_state: 42
+
+# Training Configuration
+training:
+  # Cross-validation
+  cv_folds: 5
+  
+  # Hyperparameter tuning
+  hyperparameter_tuning: false
+  tuning_method: "grid_search"  # grid_search, random_search
+  
+  # Grid search parameters
+  grid_search:
+    cv: 5
+    scoring: "accuracy"
+    n_jobs: -1
+    verbose: 1
+
+# Evaluation Configuration
+evaluation:
+  # Metrics to calculate
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+  
+  # Visualization
+  plot_confusion_matrix: true
+  plot_feature_importance: true
+  plot_roc_curve: false
+
+# Output Configuration
+output:
+  # Model saving
+  model_save_path: "models/"
+  model_format: "pkl"  # pkl, joblib
+  
+  # Results saving
+  results_save_path: "results/"
+  save_predictions: true
+  save_metrics: true
+  
+  # Logging
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/ml_project.log"
+
+# Visualization Configuration
+visualization:
+  # Plot settings
+  figure_size: [10, 6]
+  dpi: 100
+  style: "seaborn"
+  
+  # Colors
+  color_palette: "viridis"
+  
+  # Save plots
+  save_plots: true
+  plot_format: "png"
+  plots_save_path: "plots/"
+
+# Environment Configuration
+environment:
+  # Python version
+  python_version: "3.8+"
+  
+  # Required packages (main ones)
+  required_packages:
+    - "pandas>=1.5.0"
+    - "numpy>=1.21.0"
+    - "scikit-learn>=1.1.0"
+    - "matplotlib>=3.5.0"
+    - "seaborn>=0.11.0"
+  
+  # Optional packages
+  optional_packages:
+    - "tensorflow>=2.10.0"
+    - "torch>=1.12.0"
+    - "xgboost>=1.6.0"
+    - "lightgbm>=3.3.0"
+
+# Development Configuration
+development:
+  # Testing
+  run_tests: true
+  test_coverage_threshold: 80
+  
+  # Code quality
+  code_formatting: "black"
+  linting: "flake8"
+  type_checking: "mypy"
+  
+  # Documentation
+  generate_docs: false
+  docs_format: "sphinx"
+
+# Production Configuration
+production:
+  # Model deployment
+  deployment_ready: false
+  api_framework: "fastapi"
+  
+  # Monitoring
+  model_monitoring: false
+  performance_threshold: 0.8
+  
+  # Scaling
+  batch_prediction: false
+  real_time_prediction: false
